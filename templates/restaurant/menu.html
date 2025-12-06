@@ -1,0 +1,89 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Menu - Little Lemon{% endblock %}
+
+{% block content %}
+<section class="hero hero-menu">
+    <div class="hero-content">
+        <h1>Our Menu</h1>
+        <p>Explore our Mediterranean specialties</p>
+    </div>
+</section>
+
+<section class="menu-content">
+    <div class="container">
+        <div class="menu-category">
+            <h2>Starters</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <img src="{% static 'restaurant/img/greek salad.jpg' %}" alt="Greek Salad">
+                    <h3>Greek Salad</h3>
+                    <p>Fresh vegetables, olives, and feta cheese with our house dressing</p>
+                    <span class="price">$12.99</span>
+                </div>
+                <div class="menu-item">
+                    <img src="{% static 'restaurant/img/Bruschetta.jpg' %}" alt="Bruschetta">
+                    <h3>Bruschetta</h3>
+                    <p>Grilled bread with tomatoes, garlic, and fresh herbs</p>
+                    <span class="price">$8.99</span>
+                </div>
+                <div class="menu-item">
+                    <img src="{% static 'restaurant/img/salad.jpg' %}" alt="Hummus">
+                    <h3>Hummus</h3>
+                    <p>Creamy chickpea dip with tahini, olive oil, and pita bread</p>
+                    <span class="price">$7.99</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h2>Main Courses</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <img src="{% static 'restaurant/img/Grilled fish.jpg' %}" alt="Grilled Sea Bass">
+                    <h3>Grilled Sea Bass</h3>
+                    <p>Fresh sea bass with lemon, herbs, and roasted vegetables</p>
+                    <span class="price">$26.99</span>
+                </div>
+                <div class="menu-item">
+                    <img src="{% static 'restaurant/img/Grill.jpg' %}" alt="Moussaka">
+                    <h3>Moussaka</h3>
+                    <p>Traditional eggplant and ground meat casserole</p>
+                    <span class="price">$18.99</span>
+                </div>
+                <div class="menu-item">
+                    <img src="{% static 'restaurant/img/pasta.jpg' %}" alt="Pasta Primavera">
+                    <h3>Pasta Primavera</h3>
+                    <p>Fresh seasonal vegetables with olive oil and parmesan</p>
+                    <span class="price">$16.99</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="menu-category">
+            <h2>Desserts</h2>
+            <div class="menu-items">
+                <div class="menu-item">
+                    <img src="{% static 'restaurant/img/lemon dessert.jpg' %}" alt="Lemon Dessert">
+                    <h3>Lemon Dessert</h3>
+                    <p>Our famous lemon cake with lemon glaze</p>
+                    <span class="price">$7.99</span>
+                </div>
+                <div class="menu-item">
+                    <img src="{% static 'restaurant/img/lemon dessert B.jpg' %}" alt="Baklava">
+                    <h3>Baklava</h3>
+                    <p>Layered filo pastry with nuts and honey</p>
+                    <span class="price">$6.99</span>
+                </div>
+                <div class="menu-item">
+                    <img src="{% static 'restaurant/img/restaurant food B.jpg' %}" alt="Tiramisu">
+                    <h3>Tiramisu</h3>
+                    <p>Coffee-flavored Italian dessert</p>
+                    <span class="price">$8.99</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

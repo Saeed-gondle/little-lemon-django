@@ -1,0 +1,560 @@
+{% extends 'base.html' %} {% load static %} {% block title %}About - Little
+Lemon{% endblock %} {% block content %}
+<section class="hero hero-about">
+  <div class="hero-bg">
+    <img
+      src="{% static 'restaurant/img/restaurant_inside.jpg' %}"
+      alt="Little Lemon Interior"
+      class="hero-img"
+    />
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <h1>About Little Lemon</h1>
+      <p>Discover our story and passion for Mediterranean cuisine</p>
+    </div>
+  </div>
+</section>
+
+<section class="about-content" style="padding: 6rem 0; background: white">
+  <div class="container">
+    <!-- Our Story -->
+    <div class="story" style="margin-bottom: 6rem">
+      <div class="section-header-modern center">
+        <span class="section-label">Our Journey</span>
+        <h2 class="section-title-modern">Our Story</h2>
+      </div>
+      <div
+        class="about-story-container"
+        style="
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: center;
+        "
+      >
+        <div class="about-text">
+          <p
+            style="
+              font-size: 1.2rem;
+              color: var(--primary-green);
+              font-weight: 500;
+              margin-bottom: 1.5rem;
+            "
+          >
+            Little Lemon was founded in 2010 by two Italian brothers, Mario and
+            Adrian, who moved to the United States to pursue their shared dream
+            of owning a restaurant.
+          </p>
+          <p
+            style="
+              color: var(--text-light);
+              line-height: 1.8;
+              margin-bottom: 1.5rem;
+            "
+          >
+            Based in Chicago, Little Lemon is a family-owned Mediterranean
+            restaurant, focused on traditional recipes served with a modern
+            twist.
+          </p>
+          <p style="color: var(--text-light); line-height: 1.8">
+            Our passion is to bring the authentic flavors of the Mediterranean
+            to your table, using only the freshest ingredients and time-honored
+            cooking techniques passed down through generations.
+          </p>
+        </div>
+        <div class="about-image" style="position: relative; height: 500px">
+          <img
+            src="{% static 'restaurant/img/restaurant_inside.jpg' %}"
+            alt="Little Lemon Interior"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              border-radius: 20px;
+              box-shadow: var(--shadow-lg);
+            "
+          />
+          <div
+            style="
+              position: absolute;
+              bottom: -30px;
+              right: -30px;
+              background: linear-gradient(
+                135deg,
+                var(--primary-yellow),
+                var(--secondary-orange)
+              );
+              padding: 2rem;
+              border-radius: 20px;
+              text-align: center;
+              box-shadow: var(--shadow-lg);
+            "
+          >
+            <div
+              style="
+                font-size: 3rem;
+                font-weight: 700;
+                color: var(--highlight-dark);
+              "
+            >
+              13+
+            </div>
+            <div
+              style="
+                font-size: 1rem;
+                font-weight: 600;
+                color: var(--highlight-dark);
+              "
+            >
+              Years of Excellence
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Mission -->
+    <div
+      class="mission"
+      style="
+        margin-bottom: 6rem;
+        background: var(--highlight-light);
+        padding: 4rem;
+        border-radius: 20px;
+      "
+    >
+      <div class="section-header-modern center">
+        <span class="section-label">What Drives Us</span>
+        <h2 class="section-title-modern">Our Mission</h2>
+      </div>
+      <div
+        class="about-mission-container"
+        style="
+          display: grid;
+          grid-template-columns: 1fr 1fr;
+          gap: 4rem;
+          align-items: center;
+        "
+      >
+        <div class="about-image" style="position: relative; height: 450px">
+          <img
+            src="{% static 'restaurant/img/restaurant food.jpg' %}"
+            alt="Little Lemon Food"
+            style="
+              width: 100%;
+              height: 100%;
+              object-fit: cover;
+              border-radius: 20px;
+              box-shadow: var(--shadow-lg);
+            "
+          />
+        </div>
+        <div class="about-text">
+          <p
+            style="
+              font-size: 1.2rem;
+              color: var(--primary-green);
+              font-weight: 500;
+              margin-bottom: 1.5rem;
+            "
+          >
+            We are dedicated to providing our customers with the most authentic
+            Mediterranean food experience.
+          </p>
+          <p
+            style="
+              color: var(--text-light);
+              line-height: 1.8;
+              margin-bottom: 1.5rem;
+            "
+          >
+            We use only the freshest ingredients and traditional recipes to
+            create dishes that transport our guests to the shores of the
+            Mediterranean.
+          </p>
+
+          <div style="display: grid; gap: 1.5rem; margin-top: 2.5rem">
+            <div style="display: flex; gap: 1rem; align-items: flex-start">
+              <div
+                style="
+                  width: 50px;
+                  height: 50px;
+                  background: var(--primary-yellow);
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  flex-shrink: 0;
+                "
+              >
+                <i
+                  class="fas fa-leaf"
+                  style="color: var(--highlight-dark); font-size: 1.3rem"
+                ></i>
+              </div>
+              <div>
+                <h4 style="color: var(--primary-green); margin-bottom: 0.5rem">
+                  Fresh Ingredients
+                </h4>
+                <p style="color: var(--text-light); margin: 0">
+                  Locally sourced, organic produce delivered daily
+                </p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: flex-start">
+              <div
+                style="
+                  width: 50px;
+                  height: 50px;
+                  background: var(--primary-yellow);
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  flex-shrink: 0;
+                "
+              >
+                <i
+                  class="fas fa-book"
+                  style="color: var(--highlight-dark); font-size: 1.3rem"
+                ></i>
+              </div>
+              <div>
+                <h4 style="color: var(--primary-green); margin-bottom: 0.5rem">
+                  Traditional Recipes
+                </h4>
+                <p style="color: var(--text-light); margin: 0">
+                  Authentic family recipes from Italy and Greece
+                </p>
+              </div>
+            </div>
+            <div style="display: flex; gap: 1rem; align-items: flex-start">
+              <div
+                style="
+                  width: 50px;
+                  height: 50px;
+                  background: var(--primary-yellow);
+                  border-radius: 50%;
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  flex-shrink: 0;
+                "
+              >
+                <i
+                  class="fas fa-heart"
+                  style="color: var(--highlight-dark); font-size: 1.3rem"
+                ></i>
+              </div>
+              <div>
+                <h4 style="color: var(--primary-green); margin-bottom: 0.5rem">
+                  Made with Love
+                </h4>
+                <p style="color: var(--text-light); margin: 0">
+                  Every dish prepared with care and passion
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Our Team -->
+    <div class="team">
+      <div class="section-header-modern center">
+        <span class="section-label">Meet Our Team</span>
+        <h2 class="section-title-modern">The People Behind Little Lemon</h2>
+        <p class="section-description">
+          A passionate team dedicated to delivering exceptional dining
+          experiences
+        </p>
+      </div>
+      <div
+        class="team-members"
+        style="
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+          gap: 3rem;
+          margin-top: 3rem;
+        "
+      >
+        <div
+          class="team-member"
+          style="
+            text-align: center;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-base);
+          "
+        >
+          <div
+            style="
+              width: 180px;
+              height: 180px;
+              margin: 0 auto 1.5rem;
+              border-radius: 50%;
+              overflow: hidden;
+              border: 5px solid var(--primary-yellow);
+              box-shadow: var(--shadow-md);
+            "
+          >
+            <img
+              src="{% static 'restaurant/img/head_chef.jpg' %}"
+              alt="Mario"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+          </div>
+          <h3 style="color: var(--primary-green); margin-bottom: 0.5rem">
+            Mario
+          </h3>
+          <p
+            style="
+              color: var(--secondary-orange);
+              font-weight: 600;
+              margin-bottom: 1rem;
+            "
+          >
+            Co-owner & Head Chef
+          </p>
+          <p style="color: var(--text-light); line-height: 1.7">
+            With over 20 years of culinary experience, Mario brings authentic
+            Mediterranean flavors to every dish.
+          </p>
+          <div
+            style="
+              margin-top: 1.5rem;
+              display: flex;
+              gap: 1rem;
+              justify-content: center;
+            "
+          >
+            <a
+              href="#"
+              style="
+                width: 40px;
+                height: 40px;
+                background: var(--highlight-light);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--primary-green);
+                text-decoration: none;
+                transition: var(--transition-base);
+              "
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+            <a
+              href="#"
+              style="
+                width: 40px;
+                height: 40px;
+                background: var(--highlight-light);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--primary-green);
+                text-decoration: none;
+                transition: var(--transition-base);
+              "
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+        <div
+          class="team-member"
+          style="
+            text-align: center;
+            background: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition-base);
+          "
+        >
+          <div
+            style="
+              width: 180px;
+              height: 180px;
+              margin: 0 auto 1.5rem;
+              border-radius: 50%;
+              overflow: hidden;
+              border: 5px solid var(--primary-yellow);
+              box-shadow: var(--shadow-md);
+            "
+          >
+            <img
+              src="{% static 'restaurant/img/restaurant chef C.jpg' %}"
+              alt="Adrian"
+              style="width: 100%; height: 100%; object-fit: cover"
+            />
+          </div>
+          <h3 style="color: var(--primary-green); margin-bottom: 0.5rem">
+            Adrian
+          </h3>
+          <p
+            style="
+              color: var(--secondary-orange);
+              font-weight: 600;
+              margin-bottom: 1rem;
+            "
+          >
+            Co-owner & Manager
+          </p>
+          <p style="color: var(--text-light); line-height: 1.7">
+            Adrian ensures every guest receives exceptional service and a
+            memorable dining experience.
+          </p>
+          <div
+            style="
+              margin-top: 1.5rem;
+              display: flex;
+              gap: 1rem;
+              justify-content: center;
+            "
+          >
+            <a
+              href="#"
+              style="
+                width: 40px;
+                height: 40px;
+                background: var(--highlight-light);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--primary-green);
+                text-decoration: none;
+                transition: var(--transition-base);
+              "
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+            <a
+              href="#"
+              style="
+                width: 40px;
+                height: 40px;
+                background: var(--highlight-light);
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: var(--primary-green);
+                text-decoration: none;
+                transition: var(--transition-base);
+              "
+              ><i class="fab fa-instagram"></i
+            ></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Call to Action -->
+<section
+  style="
+    padding: 6rem 0;
+    background: linear-gradient(135deg, var(--primary-green), #3a4a45);
+    text-align: center;
+    color: white;
+  "
+>
+  <div class="container">
+    <div style="max-width: 700px; margin: 0 auto">
+      <h2
+        style="
+          color: var(--primary-yellow);
+          font-size: 3rem;
+          margin-bottom: 1.5rem;
+        "
+      >
+        Experience Our Passion
+      </h2>
+      <p style="font-size: 1.2rem; margin-bottom: 2.5rem; opacity: 0.9">
+        Join us for an unforgettable Mediterranean dining experience
+      </p>
+      <div
+        style="
+          display: flex;
+          gap: 1.5rem;
+          justify-content: center;
+          flex-wrap: wrap;
+        "
+      >
+        <a
+          href="{% url 'restaurant:book' %}"
+          class="btn-primary"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: linear-gradient(
+              135deg,
+              var(--primary-yellow),
+              var(--secondary-orange)
+            );
+            color: var(--highlight-dark);
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition-base);
+          "
+        >
+          <i class="fas fa-calendar-check"></i> Book a Table
+        </a>
+        <a
+          href="{% url 'restaurant:menu' %}"
+          class="btn-outline"
+          style="
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+            padding: 1.2rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition-base);
+          "
+        >
+          <i class="fas fa-utensils"></i> View Menu
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .team-member:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .team-member a:hover {
+    background: var(--primary-yellow);
+    color: var(--highlight-dark);
+  }
+
+  @media (max-width: 768px) {
+    .about-story-container,
+    .about-mission-container {
+      grid-template-columns: 1fr !important;
+    }
+
+    .about-image {
+      height: 400px !important;
+    }
+  }
+</style>
+{% endblock %}

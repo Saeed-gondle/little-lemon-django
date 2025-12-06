@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Test Static Files{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Testing Static Files</h1>
+
+    <div class="test-images">
+        <h2>Logo</h2>
+        <img src="{% static 'restaurant/img/logo.png' %}" alt="Logo" width="200">
+
+        <h2>Food Images</h2>
+        <div class="image-gallery">
+            <div class="image-item">
+                <img src="{% static 'restaurant/img/greek salad.jpg' %}" alt="Greek Salad" width="300">
+                <p>Greek Salad</p>
+            </div>
+            <div class="image-item">
+                <img src="{% static 'restaurant/img/Bruschetta.jpg' %}" alt="Bruschetta" width="300">
+                <p>Bruschetta</p>
+            </div>
+            <div class="image-item">
+                <img src="{% static 'restaurant/img/lemon dessert.jpg' %}" alt="Lemon Dessert" width="300">
+                <p>Lemon Dessert</p>
+            </div>
+        </div>
+
+        <h2>Restaurant Images</h2>
+        <div class="image-gallery">
+            <div class="image-item">
+                <img src="{% static 'restaurant/img/restaurant_inside.jpg' %}" alt="Restaurant Interior" width="300">
+                <p>Restaurant Interior</p>
+            </div>
+            <div class="image-item">
+                <img src="{% static 'restaurant/img/mario-and-adrian.jpg' %}" alt="Mario and Adrian" width="300">
+                <p>Mario and Adrian</p>
+            </div>
+        </div>
+    </div>
+
+    <style>
+        .image-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin: 20px 0;
+        }
+
+        .image-item {
+            text-align: center;
+        }
+
+        .image-item img {
+            border-radius: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .test-images {
+            margin: 40px 0;
+        }
+
+        h2 {
+            margin-top: 30px;
+        }
+    </style>
+</div>
+{% endblock %}

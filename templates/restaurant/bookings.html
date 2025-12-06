@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Bookings - Little Lemon{% endblock %}
+
+{% block content %}
+<section class="hero hero-bookings">
+    <div class="hero-content">
+        <h1>Your Bookings</h1>
+        <p>Manage your reservations at Little Lemon</p>
+    </div>
+</section>
+
+<section class="bookings-list">
+    <div class="container">
+        <div class="bookings-header">
+            <div class="bookings-image">
+                <img src="{% static 'restaurant/img/restaurant food B.jpg' %}" alt="Little Lemon Food">
+            </div>
+            <div class="bookings-intro">
+                <h2>Manage Your Reservations</h2>
+                <p>View, modify or cancel your upcoming reservations at Little Lemon.</p>
+                <p>If you need assistance with your booking, please contact us at (123) 456-7890.</p>
+            </div>
+        </div>
+        
+        {% if bookings %}
+            <table class="bookings-table">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Date</th>
+                        <th>Time</th>
+                        <th>Guests</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for booking in bookings %}
+                    <tr>
+                        <td>{{ booking.name }}</td>
+                        <td>{{ booking.date }}</td>
+                        <td>{{ booking.time }}</td>
+                        <td>{{ booking.guests }}</td>
+                        <td>
+                            <a href="#" class="btn-edit">Edit</a>
+                            <a href="#" class="btn-cancel">Cancel</a>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        {% else %}
+            <div class="no-bookings-container">
+                <p class="no-bookings">You don't have any bookings yet.</p>
+                <img src="{% static 'restaurant/img/restaurant inside alternative.jpg' %}" alt="Restaurant Interior" class="no-bookings-image">
+                <a href="{% url 'restaurant:book' %}" class="cta-button">Make a Reservation</a>
+            </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %} 

@@ -1,0 +1,792 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<!-- Hero section with enhanced styling -->
+<section class="hero hero-home">
+    <!-- Background image with overlay -->
+    <div class="hero-bg">
+        <img src="{% static 'restaurant/img/restaurant_inside.jpg' %}" alt="Restaurant Interior" class="hero-img">
+    </div>
+    
+    <div class="container">
+        <div class="hero-content">
+            <h1 class="hero-title">Welcome to Little Lemon</h1>
+            <h2 class="hero-subtitle">Chicago</h2>
+            <p class="hero-description">Delicious Mediterranean cuisine in your neighborhood</p>
+            <a href="#reservation" class="btn btn-primary">Reserve a Table</a>
+        </div>
+    </div>
+    
+    <!-- Decorative elements -->
+    <div class="hero-decoration">
+        <img src="{% static 'restaurant/img/lemon dessert.jpg' %}" alt="" class="decoration-img decoration-1">
+        <img src="{% static 'restaurant/img/Bruschetta.jpg' %}" alt="" class="decoration-img decoration-2">
+    </div>
+</section>
+
+<!-- Special offers section with improved cards -->
+<section class="specials">
+    <div class="container">
+        <div class="section-header">
+            <h2 class="section-title">This Week's Specials</h2>
+            <a href="{% url 'restaurant:menu' %}" class="btn btn-secondary">View Full Menu</a>
+        </div>
+        
+        <div class="menu-items">
+            <div class="menu-card">
+                <div class="menu-card-img">
+                    <img src="{% static 'restaurant/img/greek salad.jpg' %}" alt="Greek Salad">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Greek Salad</h3>
+                        <span class="price">$12.99</span>
+                    </div>
+                    <p>Fresh vegetables, olives, and feta cheese served with our house dressing. A classic Mediterranean delight.</p>
+                    <a href="{% url 'restaurant:menu' %}" class="menu-card-link">
+                        Order a delivery <i class="fas fa-motorcycle"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="menu-card">
+                <div class="menu-card-img">
+                    <img src="{% static 'restaurant/img/Bruschetta.jpg' %}" alt="Bruschetta">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Bruschetta</h3>
+                        <span class="price">$8.99</span>
+                    </div>
+                    <p>Grilled bread rubbed with garlic and topped with diced tomatoes, fresh basil, and extra virgin olive oil.</p>
+                    <a href="{% url 'restaurant:menu' %}" class="menu-card-link">
+                        Order a delivery <i class="fas fa-motorcycle"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="menu-card">
+                <div class="menu-card-img">
+                    <img src="{% static 'restaurant/img/lemon dessert.jpg' %}" alt="Lemon Dessert">
+                </div>
+                <div class="menu-card-content">
+                    <div class="menu-card-header">
+                        <h3>Lemon Dessert</h3>
+                        <span class="price">$7.99</span>
+                    </div>
+                    <p>Our famous lemon cake with a luscious lemon glaze. Light, refreshing, and perfect for sharing.</p>
+                    <a href="{% url 'restaurant:menu' %}" class="menu-card-link">
+                        Order a delivery <i class="fas fa-motorcycle"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials section with grid layout instead of slider -->
+<section class="testimonials">
+    <div class="container">
+        <h2 class="section-title text-center">What Our Customers Say</h2>
+        <p class="section-subtitle text-center">Read genuine feedback from our valued guests</p>
+        
+        <div class="testimonial-grid">
+            <div class="testimonial-item">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The Greek salad was so fresh and authentic! Highly recommended. The service was exceptional and the ambiance was perfect for our anniversary dinner."</p>
+                <div class="testimonial-author">
+                    <img src="{% static 'restaurant/img/restaurant_inside.jpg' %}" alt="Customer" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>Sarah Johnson</h4>
+                        <span>Chicago, IL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-item">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star-half-alt"></i>
+                </div>
+                <p class="testimonial-text">"Great ambiance and excellent service. The lemon dessert is to die for! We'll definitely be back again soon. Perfect for date nights or special occasions."</p>
+                <div class="testimonial-author">
+                    <img src="{% static 'restaurant/img/restaurant chef C.jpg' %}" alt="Customer" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>Michael Chen</h4>
+                        <span>Chicago, IL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-item">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Authentic Mediterranean cuisine that reminds me of my grandmother's cooking! The bruschetta is absolutely amazing. I love the warm and welcoming atmosphere."</p>
+                <div class="testimonial-author">
+                    <img src="{% static 'restaurant/img/Grilled fish.jpg' %}" alt="Customer" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>Elena Rodriguez</h4>
+                        <span>Chicago, IL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-item">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The pasta dishes here are incredible! Fresh ingredients and authentic flavors. The chef even came out to greet us which made our evening extra special."</p>
+                <div class="testimonial-author">
+                    <img src="{% static 'restaurant/img/restaurant food.jpg' %}" alt="Customer" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>James Wilson</h4>
+                        <span>Evanston, IL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-item">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                </div>
+                <p class="testimonial-text">"Best family dining experience we've had in Chicago! The kids menu options were great, and the staff was incredibly accommodating with our little ones."</p>
+                <div class="testimonial-author">
+                    <img src="{% static 'restaurant/img/pasta.jpg' %}" alt="Customer" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>Amanda & David Thompson</h4>
+                        <span>Oak Park, IL</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="testimonial-item">
+                <div class="testimonial-rating">
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="fas fa-star"></i>
+                    <i class="far fa-star"></i>
+                </div>
+                <p class="testimonial-text">"The grilled fish was perfectly cooked and seasoned. Loved the outdoor seating area. Great place for business lunches or casual get-togethers with friends."</p>
+                <div class="testimonial-author">
+                    <img src="{% static 'restaurant/img/Grill.jpg' %}" alt="Customer" class="testimonial-avatar">
+                    <div class="testimonial-info">
+                        <h4>Robert Jackson</h4>
+                        <span>Chicago, IL</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center mt-4">
+            <a href="#" class="btn btn-outline">Read More Reviews</a>
+        </div>
+    </div>
+</section>
+
+<!-- About section with improved layout -->
+<section class="about-preview">
+    <div class="container">
+        <div class="about-content">
+            <div class="about-text">
+                <h2>About Little Lemon</h2>
+                <h3>Our Story</h3>
+                <p>Little Lemon is a family-owned Mediterranean restaurant located in the heart of Chicago. We focus on traditional recipes served with a modern twist.</p>
+                <p>The chefs, Mario and Adrian, bring their family's recipes from Italy and put their own unique spin on the classics, creating a dining experience you won't forget.</p>
+                <a href="{% url 'restaurant:about' %}" class="btn btn-outline">Learn More</a>
+            </div>
+            <div class="about-images">
+                <div class="about-img-container">
+                    <img src="{% static 'restaurant/img/mario-and-adrian.jpg' %}" alt="Mario and Adrian" class="about-img about-img-main">
+                    <img src="{% static 'restaurant/img/restaurant_inside.jpg' %}" alt="Restaurant Interior" class="about-img about-img-overlay">
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Reservation section with improved call-to-action -->
+<section id="reservation" class="reservation">
+    <div class="container">
+        <div class="reservation-content">
+            <div class="reservation-text">
+                <h2>Make a Reservation</h2>
+                <p>Book your table now and enjoy our delicious Mediterranean cuisine in a warm and inviting atmosphere.</p>
+                <ul class="reservation-features">
+                    <li><i class="fas fa-check-circle"></i> Online booking</li>
+                    <li><i class="fas fa-check-circle"></i> Special occasion setup</li>
+                    <li><i class="fas fa-check-circle"></i> Indoor and outdoor seating</li>
+                </ul>
+            </div>
+            <div class="reservation-action">
+                <a href="{% url 'restaurant:book' %}" class="btn btn-primary btn-large">Book Your Table</a>
+                <p class="reservation-note">Or call us at: <a href="tel:+1234567890">(123) 456-7890</a></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter signup (new) -->
+<section class="newsletter">
+    <div class="container">
+        <div class="newsletter-content">
+            <div class="newsletter-text">
+                <h2>Join Our Newsletter</h2>
+                <p>Subscribe to receive special offers, news, and updates from Little Lemon.</p>
+            </div>
+            <form class="newsletter-form">
+                <div class="form-group">
+                    <input type="email" placeholder="Your email address" required class="form-control">
+                    <button type="submit" class="btn btn-primary">Subscribe</button>
+                </div>
+                <p class="form-note">We respect your privacy and will never share your information.</p>
+            </form>
+        </div>
+    </div>
+</section>
+
+<style>
+    /* General styles */
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 1rem;
+    }
+    
+    .section-title {
+        font-size: 2.5rem;
+        margin-bottom: 0.5rem;
+        color: var(--primary-green);
+    }
+    
+    .text-center {
+        text-align: center;
+    }
+    
+    .btn {
+        display: inline-block;
+        padding: 0.75rem 1.5rem;
+        border-radius: 8px;
+        font-weight: 500;
+        text-decoration: none;
+        text-align: center;
+        transition: all 0.3s ease;
+        cursor: pointer;
+    }
+    
+    .btn-primary {
+        background-color: var(--primary-yellow);
+        color: var(--highlight-dark);
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+    
+    .btn-primary:hover {
+        background-color: var(--secondary-orange);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn-secondary {
+        background-color: var(--primary-green);
+        color: white;
+    }
+    
+    .btn-secondary:hover {
+        background-color: #3a4a45;
+        transform: translateY(-2px);
+    }
+    
+    .btn-outline {
+        background-color: transparent;
+        color: var(--primary-green);
+        border: 2px solid var(--primary-green);
+    }
+    
+    .btn-outline:hover {
+        background-color: var(--primary-green);
+        color: white;
+    }
+    
+    .btn-large {
+        padding: 1rem 2rem;
+        font-size: 1.1rem;
+    }
+    
+    /* Hero section */
+    .hero {
+        position: relative;
+        min-height: 600px;
+        display: flex;
+        align-items: center;
+        overflow: hidden;
+        margin-bottom: 4rem;
+    }
+    
+    .hero-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        z-index: -1;
+    }
+    
+    .hero-bg::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background-color: rgba(0, 0, 0, 0.6);
+    }
+    
+    .hero-img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+    
+    .hero-content {
+        max-width: 600px;
+        color: white;
+        padding: 2rem;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .hero-title {
+        font-size: 4rem;
+        margin-bottom: 0.2rem;
+        font-weight: 500;
+    }
+    
+    .hero-subtitle {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+        color: var(--primary-yellow);
+    }
+    
+    .hero-description {
+        font-size: 1.2rem;
+        margin-bottom: 2rem;
+        max-width: 450px;
+    }
+    
+    .hero-decoration {
+        position: absolute;
+        right: 10%;
+        bottom: 20%;
+        z-index: 1;
+    }
+    
+    .decoration-img {
+        width: 150px;
+        height: 150px;
+        object-fit: cover;
+        border-radius: 50%;
+        border: 4px solid white;
+        box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+    }
+    
+    .decoration-1 {
+        position: absolute;
+        top: -70px;
+        right: 80px;
+    }
+    
+    .decoration-2 {
+        position: absolute;
+        top: 50px;
+        right: 0;
+    }
+    
+    /* Specials section */
+    .specials {
+        padding: 4rem 0;
+    }
+    
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+    
+    .menu-items {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        gap: 2rem;
+    }
+    
+    .menu-card {
+        background-color: white;
+        border-radius: 16px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    
+    .menu-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .menu-card-img {
+        height: 250px;
+        overflow: hidden;
+    }
+    
+    .menu-card-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+    }
+    
+    .menu-card:hover .menu-card-img img {
+        transform: scale(1.1);
+    }
+    
+    .menu-card-content {
+        padding: 1.5rem;
+    }
+    
+    .menu-card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 1px solid #eee;
+    }
+    
+    .menu-card-header h3 {
+        font-size: 1.5rem;
+        color: var(--primary-green);
+    }
+    
+    .price {
+        font-weight: 700;
+        color: var(--secondary-orange);
+        font-size: 1.2rem;
+    }
+    
+    .menu-card p {
+        color: #555;
+        margin-bottom: 1.5rem;
+    }
+    
+    .menu-card-link {
+        display: inline-flex;
+        align-items: center;
+        color: var(--primary-green);
+        font-weight: 500;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+    
+    .menu-card-link i {
+        margin-left: 0.5rem;
+        transition: transform 0.3s ease;
+    }
+    
+    .menu-card-link:hover {
+        color: var(--primary-yellow);
+    }
+    
+    .menu-card-link:hover i {
+        transform: translateX(5px);
+    }
+    
+    /* Testimonials section */
+    .testimonials {
+        padding: 5rem 0;
+        background-color: var(--highlight-light);
+    }
+    
+    .section-subtitle {
+        font-size: 1.1rem;
+        color: #666;
+        margin-bottom: 2rem;
+    }
+    
+    .testimonial-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+        gap: 2rem;
+        margin: 3rem 0;
+    }
+    
+    .testimonial-item {
+        padding: 2rem;
+        background-color: white;
+        border-radius: 16px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .testimonial-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+    }
+    
+    .testimonial-rating {
+        color: var(--primary-yellow);
+        margin-bottom: 1rem;
+        font-size: 1.2rem;
+    }
+    
+    .testimonial-text {
+        font-size: 1rem;
+        font-style: italic;
+        margin-bottom: 1.5rem;
+        color: #444;
+        line-height: 1.6;
+        flex-grow: 1;
+    }
+    
+    .testimonial-author {
+        display: flex;
+        align-items: center;
+        margin-top: auto;
+    }
+    
+    .testimonial-avatar {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin-right: 1rem;
+        border: 3px solid var(--primary-yellow);
+    }
+    
+    .testimonial-info h4 {
+        margin: 0;
+        font-size: 1.1rem;
+    }
+    
+    .testimonial-info span {
+        color: #777;
+        font-size: 0.9rem;
+    }
+    
+    .mt-4 {
+        margin-top: 2.5rem;
+    }
+    
+    /* About section */
+    .about-preview {
+        padding: 5rem 0;
+    }
+    
+    .about-content {
+        display: flex;
+        align-items: center;
+        gap: 4rem;
+    }
+    
+    .about-text {
+        flex: 1;
+    }
+    
+    .about-text h3 {
+        color: var(--secondary-orange);
+        margin-bottom: 1rem;
+    }
+    
+    .about-text p {
+        margin-bottom: 1.5rem;
+        color: #444;
+    }
+    
+    .about-images {
+        flex: 1;
+    }
+    
+    .about-img-container {
+        position: relative;
+        width: 100%;
+        padding-bottom: 75%;
+    }
+    
+    .about-img {
+        border-radius: 16px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+        object-fit: cover;
+    }
+    
+    .about-img-main {
+        position: absolute;
+        width: 80%;
+        height: 80%;
+        top: 0;
+        left: 0;
+        z-index: 2;
+    }
+    
+    .about-img-overlay {
+        position: absolute;
+        width: 60%;
+        height: 60%;
+        bottom: 0;
+        right: 0;
+        z-index: 1;
+    }
+    
+    /* Reservation section */
+    .reservation {
+        padding: 5rem 0;
+        background-color: var(--primary-green);
+        color: white;
+    }
+    
+    .reservation-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 2rem;
+    }
+    
+    .reservation-text {
+        flex: 1;
+    }
+    
+    .reservation-text h2 {
+        color: var(--primary-yellow);
+        margin-bottom: 1.5rem;
+    }
+    
+    .reservation-features {
+        list-style: none;
+        margin: 2rem 0;
+    }
+    
+    .reservation-features li {
+        margin-bottom: 0.8rem;
+        display: flex;
+        align-items: center;
+    }
+    
+    .reservation-features i {
+        color: var(--primary-yellow);
+        margin-right: 0.8rem;
+    }
+    
+    .reservation-action {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    
+    .reservation-note {
+        margin-top: 1rem;
+        font-size: 0.9rem;
+    }
+    
+    .reservation-note a {
+        color: var(--primary-yellow);
+        text-decoration: none;
+        font-weight: 500;
+    }
+    
+    /* Newsletter section */
+    .newsletter {
+        padding: 5rem 0;
+        background-color: var(--highlight-light);
+    }
+    
+    .newsletter-content {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 3rem;
+    }
+    
+    .newsletter-text {
+        flex: 1;
+    }
+    
+    .newsletter-form {
+        flex: 1;
+    }
+    
+    .form-group {
+        display: flex;
+        gap: 0.5rem;
+        margin-bottom: 1rem;
+    }
+    
+    .form-control {
+        flex: 1;
+        padding: 0.75rem 1rem;
+        border: 1px solid #ddd;
+        border-radius: 8px;
+        font-size: 1rem;
+        font-family: inherit;
+    }
+    
+    .form-note {
+        font-size: 0.8rem;
+        color: #777;
+    }
+    
+    /* Responsive adjustments for testimonials */
+    @media (max-width: 1200px) {
+        .testimonial-grid {
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        }
+    }
+    
+    @media (max-width: 768px) {
+        .testimonial-grid {
+            grid-template-columns: 1fr;
+        }
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Remove the testimonial slider logic since we're using a grid now
+        
+        // Newsletter form submission
+        const newsletterForm = document.querySelector('.newsletter-form');
+        if (newsletterForm) {
+            newsletterForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = this.querySelector('input[type="email"]').value;
+                alert(`Thank you for subscribing with ${email}! You'll receive our newsletter soon.`);
+                this.reset();
+            });
+        }
+    });
+</script>
+{% endblock %}

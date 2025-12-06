@@ -1,0 +1,209 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Little Lemon -
+Mediterranean Cuisine{% endblock %} {% block content %}
+<!-- Hero Section -->
+<section class="hero hero-home">
+  <div class="hero-bg">
+    <img
+      src="{% static 'restaurant/img/restaurant_inside.jpg' %}"
+      alt="Restaurant Interior"
+      class="hero-img"
+    />
+  </div>
+
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">Little Lemon</h1>
+      <h2 class="hero-subtitle">Chicago</h2>
+      <p class="hero-description">
+        We are a family-owned Mediterranean restaurant, focused on traditional
+        recipes served with a modern twist.
+      </p>
+      <a href="{% url 'restaurant:reservations' %}" class="btn btn-primary"
+        >Reserve a Table</a
+      >
+    </div>
+  </div>
+
+  <div class="hero-decoration">
+    <img
+      src="{% static 'restaurant/img/Bruschetta.jpg' %}"
+      alt=""
+      class="decoration-img decoration-1"
+    />
+  </div>
+</section>
+
+<!-- Specials Section -->
+<section class="specials">
+  <div class="container">
+    <div class="section-header">
+      <h2 class="section-title">This Week's Specials</h2>
+      <a href="{% url 'restaurant:menu' %}" class="btn btn-secondary"
+        >View Full Menu</a
+      >
+    </div>
+
+    <div class="menu-items">
+      {% for special in daily_specials %}
+      <div class="menu-card">
+        <div class="menu-card-img">
+          {% if special.menu_item.image %}
+          <img
+            src="{{ special.menu_item.image.url }}"
+            alt="{{ special.menu_item.name }}"
+          />
+          {% else %}
+          <img
+            src="{% static 'restaurant/img/restaurant food.jpg' %}"
+            alt="{{ special.menu_item.name }}"
+          />
+          {% endif %}
+        </div>
+        <div class="menu-card-content">
+          <div class="menu-card-header">
+            <h3>{{ special.menu_item.name }}</h3>
+            <span class="price">${{ special.special_price }}</span>
+          </div>
+          <p>{{ special.description }}</p>
+          <div class="menu-card-footer">
+            <span class="badge-discount"
+              >{{ special.discount_percentage }}% OFF</span
+            >
+            <span class="original-price">${{ special.menu_item.price }}</span>
+          </div>
+        </div>
+      </div>
+      {% empty %} {% for item in featured_items|slice:":3" %}
+      <div class="menu-card">
+        <div class="menu-card-img">
+          {% if item.image %}
+          <img src="{{ item.image.url }}" alt="{{ item.name }}" />
+          {% else %}
+          <img
+            src="{% static 'restaurant/img/restaurant food.jpg' %}"
+            alt="{{ item.name }}"
+          />
+          {% endif %}
+        </div>
+        <div class="menu-card-content">
+          <div class="menu-card-header">
+            <h3>{{ item.name }}</h3>
+            <span class="price">${{ item.price }}</span>
+          </div>
+          <p>{{ item.description|truncatewords:15 }}</p>
+          <a href="{% url 'restaurant:menu' %}" class="menu-card-link">
+            Order a delivery <i class="fas fa-motorcycle"></i>
+          </a>
+        </div>
+      </div>
+      {% endfor %} {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Testimonials Section -->
+<section class="testimonials">
+  <div class="container">
+    <h2 class="section-title text-center">What Our Customers Say</h2>
+    <p class="section-subtitle text-center">
+      Read genuine feedback from our valued guests
+    </p>
+
+    <div class="testimonial-grid">
+      {% for testimonial in testimonials %}
+      <div class="testimonial-item">
+        <div class="testimonial-rating">
+          {% for i in "12345"|make_list %} {% if forloop.counter <=
+          testimonial.rating %}<i class="fas fa-star"></i>{% else %}<i
+            class="far fa-star"
+          ></i
+          >{% endif %} {% endfor %}
+        </div>
+        <p class="testimonial-text">"{{ testimonial.comment }}"</p>
+        <div class="testimonial-author">
+          {% if testimonial.image %}
+          <img
+            src="{{ testimonial.image.url }}"
+            alt="{{ testimonial.author_name }}"
+            class="testimonial-avatar"
+          />
+          {% else %}
+          <img
+            src="{% static 'restaurant/img/head_chef.jpg' %}"
+            alt="{{ testimonial.author_name }}"
+            class="testimonial-avatar"
+          />
+          {% endif %}
+          <div class="testimonial-info">
+            <h4>{{ testimonial.author_name }}</h4>
+            <span>Verified Customer</span>
+          </div>
+        </div>
+      </div>
+      {% empty %}
+      <div class="testimonial-item">
+        <div class="testimonial-rating">
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+          <i class="fas fa-star"></i>
+        </div>
+        <p class="testimonial-text">
+          "Excellent food and service! The Mediterranean flavors are authentic
+          and delicious."
+        </p>
+        <div class="testimonial-author">
+          <img
+            src="{% static 'restaurant/img/head_chef.jpg' %}"
+            alt="Customer"
+            class="testimonial-avatar"
+          />
+          <div class="testimonial-info">
+            <h4>Happy Customer</h4>
+            <span>Chicago, IL</span>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- About Section -->
+<section class="about-home">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-content">
+        <h2 class="section-title">Our Story</h2>
+        <p>
+          Little Lemon is a charming neighborhood bistro that serves simple food
+          and classic cocktails in a lively but casual environment. The
+          restaurant features a locally-sourced menu with daily specials.
+        </p>
+        <p>
+          We are a family-owned Mediterranean restaurant, focused on traditional
+          recipes served with a modern twist. Our chef's special is our
+          signature lemon dessert, which pairs perfectly with our extensive wine
+          selection.
+        </p>
+        <a href="{% url 'restaurant:about' %}" class="btn btn-secondary"
+          >Learn More About Us</a
+        >
+      </div>
+      <div class="about-images">
+        <img
+          src="{% static 'restaurant/img/mario-and-adrian.jpg' %}"
+          alt="Restaurant owners"
+          class="about-img-1"
+        />
+        <img
+          src="{% static 'restaurant/img/restaurant food.jpg' %}"
+          alt="Our food"
+          class="about-img-2"
+        />
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

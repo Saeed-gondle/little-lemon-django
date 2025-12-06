@@ -1,0 +1,483 @@
+{% extends 'base.html' %} {% load static %} {% block title %}Book a Table -
+Little Lemon{% endblock %} {% block content %}
+<section class="hero hero-booking">
+  <div class="hero-bg">
+    <img
+      src="{% static 'restaurant/img/restaurant_inside.jpg' %}"
+      alt="Little Lemon Restaurant"
+      class="hero-img"
+    />
+  </div>
+  <div class="container">
+    <div class="hero-content">
+      <h1>Book a Table</h1>
+      <p>Reserve your seat at Little Lemon today</p>
+    </div>
+  </div>
+</section>
+
+<section class="booking-form">
+  <div class="container">
+    <div class="booking-wrapper">
+      <div class="booking-image">
+        <img
+          src="{% static 'restaurant/img/restaurant inside alternative.jpg' %}"
+          alt="Restaurant Interior"
+        />
+      </div>
+      <form method="post" action="{% url 'restaurant:book' %}">
+        {% csrf_token %}
+
+        <div style="text-align: center; margin-bottom: 2.5rem">
+          <h2
+            style="
+              color: var(--primary-green);
+              font-size: 2.5rem;
+              margin-bottom: 0.5rem;
+            "
+          >
+            Make a Reservation
+          </h2>
+          <p style="color: var(--text-light)">
+            Fill in the details below and we'll confirm your booking
+          </p>
+        </div>
+
+        <div
+          class="form-row"
+          style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem"
+        >
+          <div class="form-group">
+            <label for="name"><i class="fas fa-user"></i> Full Name</label>
+            <input
+              type="text"
+              id="name"
+              name="name"
+              placeholder="John Doe"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email"
+              ><i class="fas fa-envelope"></i> Email Address</label
+            >
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="john@example.com"
+              required
+            />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone"><i class="fas fa-phone"></i> Phone Number</label>
+          <input
+            type="tel"
+            id="phone"
+            name="phone"
+            placeholder="+1 (234) 567-8900"
+            required
+          />
+        </div>
+
+        <div
+          class="form-row"
+          style="display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem"
+        >
+          <div class="form-group">
+            <label for="date"><i class="fas fa-calendar"></i> Date</label>
+            <input type="date" id="date" name="date" required />
+          </div>
+
+          <div class="form-group">
+            <label for="time"><i class="fas fa-clock"></i> Time</label>
+            <select id="time" name="time" required>
+              <option value="">Select a time</option>
+              <option value="17:00">5:00 PM</option>
+              <option value="17:30">5:30 PM</option>
+              <option value="18:00">6:00 PM</option>
+              <option value="18:30">6:30 PM</option>
+              <option value="19:00">7:00 PM</option>
+              <option value="19:30">7:30 PM</option>
+              <option value="20:00">8:00 PM</option>
+              <option value="20:30">8:30 PM</option>
+              <option value="21:00">9:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="guests"
+            ><i class="fas fa-users"></i> Number of Guests</label
+          >
+          <input
+            type="number"
+            id="guests"
+            name="guests"
+            min="1"
+            max="12"
+            placeholder="2"
+            required
+          />
+        </div>
+
+        <div class="form-group">
+          <label for="notes"
+            ><i class="fas fa-comment-dots"></i> Special Requests
+            (Optional)</label
+          >
+          <textarea
+            id="notes"
+            name="notes"
+            rows="4"
+            placeholder="Any dietary restrictions, allergies, or special occasions we should know about?"
+          ></textarea>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 0">
+          <button type="submit" class="cta-button">
+            <i class="fas fa-check-circle"></i> Confirm Reservation
+          </button>
+        </div>
+
+        <div
+          style="
+            text-align: center;
+            margin-top: 1.5rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid var(--highlight-light);
+          "
+        >
+          <p
+            style="
+              color: var(--text-light);
+              font-size: 0.9rem;
+              margin-bottom: 0.8rem;
+            "
+          >
+            <i class="fas fa-info-circle"></i> Need immediate assistance?
+          </p>
+          <p
+            style="
+              color: var(--primary-green);
+              font-weight: 600;
+              font-size: 1.1rem;
+            "
+          >
+            Call us at
+            <a
+              href="tel:+11234567890"
+              style="color: var(--secondary-orange); text-decoration: none"
+              >(123) 456-7890</a
+            >
+          </p>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Features Section -->
+<section style="padding: 6rem 0; background: var(--highlight-light)">
+  <div class="container">
+    <div class="section-header-modern center">
+      <span class="section-label">Why Book With Us</span>
+      <h2 class="section-title-modern">What to Expect</h2>
+    </div>
+
+    <div
+      style="
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 2.5rem;
+        margin-top: 3rem;
+      "
+    >
+      <div
+        style="
+          background: white;
+          padding: 2.5rem;
+          border-radius: 20px;
+          text-align: center;
+          box-shadow: var(--shadow-sm);
+          transition: var(--transition-base);
+        "
+        class="feature-card"
+      >
+        <div
+          style="
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(
+              135deg,
+              var(--primary-yellow),
+              var(--secondary-orange)
+            );
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--highlight-dark);
+          "
+        >
+          <i class="fas fa-concierge-bell"></i>
+        </div>
+        <h3 style="color: var(--primary-green); margin-bottom: 1rem">
+          Premium Service
+        </h3>
+        <p style="color: var(--text-light); line-height: 1.7">
+          Our attentive staff ensures a memorable dining experience from start
+          to finish
+        </p>
+      </div>
+
+      <div
+        style="
+          background: white;
+          padding: 2.5rem;
+          border-radius: 20px;
+          text-align: center;
+          box-shadow: var(--shadow-sm);
+          transition: var(--transition-base);
+        "
+        class="feature-card"
+      >
+        <div
+          style="
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(
+              135deg,
+              var(--primary-yellow),
+              var(--secondary-orange)
+            );
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--highlight-dark);
+          "
+        >
+          <i class="fas fa-utensils"></i>
+        </div>
+        <h3 style="color: var(--primary-green); margin-bottom: 1rem">
+          Fresh Ingredients
+        </h3>
+        <p style="color: var(--text-light); line-height: 1.7">
+          Every dish prepared with locally sourced, organic ingredients
+        </p>
+      </div>
+
+      <div
+        style="
+          background: white;
+          padding: 2.5rem;
+          border-radius: 20px;
+          text-align: center;
+          box-shadow: var(--shadow-sm);
+          transition: var(--transition-base);
+        "
+        class="feature-card"
+      >
+        <div
+          style="
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(
+              135deg,
+              var(--primary-yellow),
+              var(--secondary-orange)
+            );
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--highlight-dark);
+          "
+        >
+          <i class="fas fa-wine-glass-alt"></i>
+        </div>
+        <h3 style="color: var(--primary-green); margin-bottom: 1rem">
+          Fine Dining
+        </h3>
+        <p style="color: var(--text-light); line-height: 1.7">
+          Elegant atmosphere perfect for any occasion or celebration
+        </p>
+      </div>
+
+      <div
+        style="
+          background: white;
+          padding: 2.5rem;
+          border-radius: 20px;
+          text-align: center;
+          box-shadow: var(--shadow-sm);
+          transition: var(--transition-base);
+        "
+        class="feature-card"
+      >
+        <div
+          style="
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(
+              135deg,
+              var(--primary-yellow),
+              var(--secondary-orange)
+            );
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            font-size: 2rem;
+            color: var(--highlight-dark);
+          "
+        >
+          <i class="fas fa-certificate"></i>
+        </div>
+        <h3 style="color: var(--primary-green); margin-bottom: 1rem">
+          Award-Winning
+        </h3>
+        <p style="color: var(--text-light); line-height: 1.7">
+          Recognized for culinary excellence and outstanding service
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-lg);
+  }
+
+  .form-row {
+    margin-bottom: 0;
+  }
+
+  .form-row .form-group {
+    margin-bottom: 1.8rem;
+  }
+
+  @media (max-width: 768px) {
+    .booking-wrapper {
+      grid-template-columns: 1fr;
+    }
+
+    .booking-image {
+      min-height: 250px;
+    }
+
+    .booking-wrapper form {
+      padding: 2rem 1.5rem;
+    }
+
+    .form-row {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+
+  /* Date input styling */
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+    filter: invert(30%) sepia(10%) saturate(1000%) hue-rotate(90deg);
+  }
+
+  /* Number input styling */
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button {
+    opacity: 1;
+  }
+
+  /* Form validation styles */
+  input:invalid:not(:placeholder-shown),
+  select:invalid:not(:placeholder-shown),
+  textarea:invalid:not(:placeholder-shown) {
+    border-color: #ff4757;
+  }
+
+  input:valid:not(:placeholder-shown),
+  select:valid:not(:placeholder-shown) {
+    border-color: #2ecc71;
+  }
+
+  /* Success message */
+  .success-message {
+    background: linear-gradient(135deg, #2ecc71, #27ae60);
+    color: white;
+    padding: 1.5rem;
+    border-radius: 12px;
+    text-align: center;
+    margin-bottom: 2rem;
+    animation: slideDown 0.5s ease-out;
+  }
+
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* Label icons */
+  .form-group label i {
+    color: var(--secondary-orange);
+    margin-right: 0.5rem;
+  }
+</style>
+
+<script>
+  // Set minimum date to today
+  document.addEventListener("DOMContentLoaded", function () {
+    const dateInput = document.getElementById("date");
+    if (dateInput) {
+      const today = new Date().toISOString().split("T")[0];
+      dateInput.setAttribute("min", today);
+    }
+
+    // Form validation feedback
+    const form = document.querySelector("form");
+    const inputs = form.querySelectorAll("input, select, textarea");
+
+    inputs.forEach((input) => {
+      input.addEventListener("blur", function () {
+        if (this.value && this.checkValidity()) {
+          this.style.borderColor = "var(--primary-green)";
+        } else if (this.value && !this.checkValidity()) {
+          this.style.borderColor = "#ff4757";
+        }
+      });
+
+      input.addEventListener("input", function () {
+        if (this.style.borderColor) {
+          this.style.borderColor = "";
+        }
+      });
+    });
+
+    // Form submission
+    form.addEventListener("submit", function (e) {
+      const submitBtn = form.querySelector(".cta-button");
+      submitBtn.innerHTML =
+        '<i class="fas fa-spinner fa-spin"></i> Processing...';
+      submitBtn.disabled = true;
+    });
+  });
+</script>
+{% endblock %}
